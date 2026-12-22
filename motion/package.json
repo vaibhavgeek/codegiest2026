@@ -1,0 +1,1 @@
+{"name":"amagent-motion","version":"1.0.0","private":true,"dependencies":{"react":"https://registry.npmjs.org/react/-/react-19.2.7.tgz","react-dom":"https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz","remotion":"https://registry.npmjs.org/remotion/-/remotion-4.0.484.tgz","scheduler":"https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz"}}

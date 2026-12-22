@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f3f7f7;color:#102d36;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#0b2530;color:#fff}
+header div,main{width:min(836px,93vw);margin:auto}
+header div,.row,.entry,strong,.fields{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header div{height:64px}
+strong{font-size:21px;letter-spacing:-.7px;gap:9px}
+svg,#connection{color:#78efcf}
+#connection,.meta,small{font-size:13px;font-weight:500}
+main{padding:32px 0 72px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-1px}
+h2{font-size:20px}
+h3{font-size:17px}
+form,section,#history{background:white;margin:16px 0 26px;border:1px solid #d5e1e3;border-radius:16px}
+form,section{padding:clamp(16px,4vw,28px)}
+.fields{align-items:flex-end}
+.fields label:first-child{flex:2}
+.fields label:last-child{flex:1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:18px}
+input,select,textarea,button,a{font:inherit;color:inherit}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:12px;border:1px solid #b8cbd1;border-radius:9px;margin-top:6px;background:white;font-size:16px;font-weight:400}
+textarea{resize:vertical}
+button,a{cursor:pointer;padding:9px 14px;background:#e5f2ef;color:#036450;font-size:14px;border:0;border-radius:8px;font-weight:600;white-space:nowrap}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:#036b5d;color:white;padding:12px 20px}
+button:hover:not(:disabled),a:hover{filter:brightness(.95)}
+.meta,small,time{color:#506675}
+.meta,#change,#phase{margin:10px 0;overflow-wrap:anywhere}
+#phase{background:#e4f7f1;color:#045647;padding:12px;border-radius:8px;font-weight:600}
+#phase.warn,#error,#problem{background:#fff0e6;color:#903910;border-radius:8px;padding:12px;margin:12px 0}
+#results .row{margin-top:16px}
+iframe{display:block;margin-top:12px;width:100%;height:740px;border:0;border-radius:12px;background:#f1f5f6}
+#history{overflow:hidden}
+.entry{width:100%;background:white;border-radius:0;padding:17px 20px;flex-wrap:wrap;color:inherit;text-align:left;white-space:normal}
+.entry+.entry{border-top:1px solid #e2e9e9}
+.entry[aria-current=true]{background:#def4ec}
+.entry span{color:#026655}
+time{font-weight:400;margin-left:auto}
+@media(max-width:550px){.row,.fields{align-items:stretch;flex-direction:column;gap:8px}.fields{gap:0}time{display:none}#connection{font-size:12px}iframe{height:630px}}

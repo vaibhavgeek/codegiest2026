@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMAgent · Task console</title>
+<link rel="stylesheet" href="/console.css">
+<script defer src="/console.js"></script>
+</head>
+<body>
+<header><div><strong><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 13v5m6-10v15m6-20v24m6-19v15m6-10v5"/></svg> AMAgent</strong><span id="connection">Connecting…</span></div></header>
+<main>
+<div class="row"><h1>Task console</h1><button id="new" hidden>New task</button></div>
+<p role="alert" id="error" hidden></p>
+<form id="launch">
+  <div class="fields">
+    <label>Workspace<select id="target"><option value="website">Website · Defensive headers</option><option value="checkout" selected>Checkout demo · Codex</option><option value="replay">Offline replay · Saved fix</option></select></label>
+    <label>Jira issue<input id="issue" placeholder="Auto from task" maxlength="40" pattern="[A-Za-z][A-Za-z0-9_]*-[1-9][0-9]*"></label>
+  </div>
+  <label>Assignment<textarea id="task" maxlength="4000" rows="3" required>Prevent duplicate checkout charges when mobile payments are retried</textarea></label>
+  <label id="delivery" hidden><input type="checkbox" id="publish"> Post the final report on <span id="destination"></span></label>
+  <div class="row"><small id="hint">Codex edits a fresh checkout. The report stays on this Mac.</small><button id="start" class="primary" disabled>Start task</button></div>
+</form>
+<section id="current" hidden>
+  <div class="row"><h2 id="title"></h2><button id="cancel" hidden>Cancel task</button></div>
+  <p class="meta" id="identity"></p>
+  <p id="phase" role="status"></p>
+  <p id="problem" hidden></p>
+  <div id="results" hidden>
+    <p id="change"></p>
+    <div class="row"><small id="revision"></small><a id="jira" hidden target="_blank" rel="noreferrer">Jira comment ↗</a></div>
+    <div class="row"><h3>Interactive report</h3><a id="download" download>Save HTML</a></div>
+    <iframe id="player" title="Interactive report" sandbox="allow-scripts"></iframe>
+  </div>
+</section>
+<div class="row"><h3>Recent runs</h3><button id="refresh">Refresh</button></div>
+<div id="history"></div>
+</main>
+</body></html>

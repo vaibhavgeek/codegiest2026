@@ -1,0 +1,43 @@
+{
+  "name": "amagent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "preview": "node scripts/build.cjs",
+    "build": "node scripts/build.cjs --forge",
+    "test": "node --test test/*.test.cjs",
+    "demo": "sh scripts/demo.sh",
+    "jira:login": "zsh scripts/jira-login.zsh",
+    "jira:publish": "node agent/mcp/check.cjs --publish",
+    "jira:logout": "node scripts/jira-login.cjs logout",
+    "jira:install": "sh scripts/demo.sh --install-only",
+    "start": "sh scripts/local_voice.sh",
+    "postinstall": "npm ci --prefix motion --no-audit --no-fund",
+    "demo:voice": "zsh scripts/voice-setup.zsh",
+    "agent": "zsh scripts/agent.zsh",
+    "mcp": "node agent/mcp/server.cjs --project",
+    "mcp:web": "AMAGENT_SONNET=1 node agent/mcp/http.cjs",
+    "mcp:demo": "node agent/mcp/demo.cjs",
+    "mcp:voice": "zsh scripts/mcp-voice.zsh",
+    "voice:report": "zsh scripts/mcp-voice.zsh --report",
+    "video": "node scripts/video.cjs",
+    "jira:setup": "zsh scripts/jira-setup.zsh",
+    "ui:check": "node scripts/check-ui.cjs",
+    "sonnet:setup": "sh scripts/sonnet.sh setup",
+    "sonnet:check": "sh scripts/sonnet.sh check",
+    "sonnet:forge": "sh scripts/sonnet.sh forge"
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/bridge": "latest",
+    "@forge/resolver": "latest",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7",
+    "playwright-core": "1.65.0"
+  },
+  "devDependencies": {
+    "@forge/cli": "latest",
+    "amagent-local-run": "file:scripts/local-run",
+    "esbuild": "^0.25.0"
+  }
+}

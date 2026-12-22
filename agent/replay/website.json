@@ -1,0 +1,9 @@
+{
+  "outcome":"completed",
+  "change":"The sample homepage now sets content security, content type and referrer policies.",
+  "reason":"The homepage only needs resources from this site. The new policy also prevents embedding in frames.",
+  "risk":"Only the local homepage was checked. Production and other pages remain unverified.",
+  "engineering":"Review the policy on other pages before deploying it.",
+  "product":"Confirm required integrations still work before release.",
+  "support":"The sample page passed local checks. We cannot guarantee a website is immune to attacks."
+}

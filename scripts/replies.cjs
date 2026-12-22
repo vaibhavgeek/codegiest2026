@@ -1,0 +1,5 @@
+const fs=require('node:fs')
+const {answer,people}=require('../web/core')
+const replies=new Set()
+for(const role of Object.keys(people)) for(const q of ['who','what should I do','impact','ship','what failed','what changed','sources','cost','why hold','how many agents','how many checks','how many retries'])replies.add(answer(q,role).text)
+fs.writeFileSync('web/replies.json',JSON.stringify(Array.from(replies),null,2))

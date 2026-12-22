@@ -1,0 +1,6 @@
+{
+  "engineering": "Morning, Maya. Three agents worked on checkout overnight. The retry fix stopped duplicate charges in staging, but two mobile tests still fail on slow connections. I'd hold the rollout. Can you review the timeout change in pull request 317 before standup?",
+  "product": "Morning, Alex. The team fixed duplicate charges in staging, but shoppers on slow mobile connections can still get stuck at checkout. No customers have received the update yet. I'd keep today's launch on hold and wait for two mobile checks to pass before announcing it.",
+  "support": "Morning, Sam. The fix for duplicate charges is still in staging. Two mobile checks failed, so there's no confirmed release time. Keep the customer cases open. If someone reports a second charge, collect the order reference and link it to the payments ticket.",
+  "meeting": "Here's the checkout update for standup. Three agents fixed duplicate charges in staging and tested the change. Two mobile checks still fail on slow connections. We need a decision on the rollout. I recommend waiting for Maya to review the timeout change and rerun both checks."
+}

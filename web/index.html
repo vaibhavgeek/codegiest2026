@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMAgent · Interactive brief</title>
+<!--STYLE-->
+</head>
+<body>
+<main>
+  <section id="loading" aria-live="polite">Preparing your brief…</section>
+  <div id="app" hidden>
+    <div id="audienceBar" hidden>
+      <div role="group" aria-label="Briefing view">
+        <button id="forMe" aria-pressed="true">For you</button>
+        <button id="forMeeting" aria-pressed="false">Standup</button>
+      </div>
+      <span id="audienceName"></span>
+      <button id="createVideo" hidden>Create video with Sonnet</button>
+    </div>
+    <section id="answerCard" aria-label="Answer evidence" hidden>
+      <div class="line"><span class="kicker" id="answerSource"></span><button id="backToBrief">Back to brief</button></div>
+      <h2 id="answerHeading"></h2>
+      <p id="answerText"></p>
+      <div id="answerEvidence"></div>
+      <div id="answerRefs"></div>
+    </section>
+    <section class="hero" id="briefingHero" aria-label="Interactive brief">
+      <div id="stage">
+        <video id="movie" playsinline preload="auto" aria-label="Narrated sample"></video>
+        <canvas id="frame" width="1280" height="720" hidden aria-label="Animated issue brief"></canvas>
+        <button id="stageButton" aria-label="Play briefing"></button>
+      </div>
+      <section id="quiz" hidden aria-labelledby="quizTitle">
+        <div class="line">
+          <span class="kicker" id="step"></span>
+          <button id="repeat" type="button" aria-label="Read question aloud"><i data-icon="volume"></i></button>
+          <button id="skip" type="button">Skip</button>
+        </div>
+        <p id="intro"></p>
+        <h2 id="quizTitle" tabindex="-1"></h2>
+        <div id="choices"></div>
+        <div id="feedback" role="status"></div>
+        <div id="next"></div>
+      </section>
+      <div class="player" id="controls">
+        <button id="play" aria-label="Play briefing"></button>
+        <input id="seek" aria-label="Seek briefing" type="range" min="0" max="1000" value="0">
+        <span id="clock"></span>
+        <button id="captions" title="Transcript" aria-label="Show transcript" aria-expanded="false" aria-controls="script">CC</button>
+        <button id="more" aria-label="Brief details and options" title="Brief details and options" aria-expanded="false" aria-controls="options"><i data-icon="more"></i></button>
+      </div>
+      <div id="recap" class="line" hidden><span id="score"></span><button id="review">Review missed checks</button></div>
+      <p id="script" hidden></p>
+    </section>
+    <details id="comparison" hidden>
+      <summary>Interface changes</summary>
+      <div id="captures"></div>
+    </details>
+    <section id="options" hidden aria-label="Brief details">
+      <p id="why"></p>
+      <div id="sources"></div>
+      <p id="privacy" hidden></p>
+      <div class="actions">
+        <button id="voiceChoice" hidden></button>
+        <button id="rate" aria-label="Playback speed">1×</button>
+        <button id="refresh">Refresh</button>
+        <button id="meeting" aria-pressed="false">Meeting mode</button>
+        <button id="copy">Copy briefing</button>
+        <a id="download" download hidden>Download MP4</a>
+        <button id="clear" hidden>Clear chat</button>
+      </div>
+      <div id="demoOptions" hidden><div id="teams"></div><button id="rerun" hidden>Simulate QA rerun</button></div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <section aria-label="Ask AMAgent" class="ask">
+      <p id="conversationInfo" hidden></p>
+      <form id="form">
+        <button type="button" id="mic" aria-label="Talk to AMAgent" aria-pressed="false" title="Talk using your browser’s speech service"><i data-icon="mic"></i><span id="talkLabel">Talk to AMAgent</span></button>
+        <input id="question" maxlength="500" placeholder="Ask about this brief…" aria-label="Ask about this brief" autocomplete="off" required>
+        <button type="submit" aria-label="Send question" id="send" title="Send question"><i data-icon="arrow"></i></button>
+      </form>
+      <div id="voiceState" role="status"></div>
+      <div id="chat" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="sourceTitle"><div class="line"><small id="label"></small><button id="close" aria-label="Close"><i data-icon="close"></i></button></div><h2 id="sourceTitle"></h2><p id="detail"></p><small id="meta"></small><div id="related"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<!--CODE-->
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  "Maya Chen owns the timeout review and rerun. Alex handles launch communications and Sam handles customer cases.",
+  "Review the timeout change in PR #317, then rerun both mobile checks on a slow connection.",
+  "The patch is only in staging. On slow connections a shopper can still see a spinner after payment. There is no customer count in the evidence. Support is keeping cases open until release.",
+  "Hold the rollout. The production flag is off and both slow-network checks need to pass before Maya signs off. There’s no confirmed release time. Review the timeout change in PR #317, then rerun both mobile checks on a slow connection.",
+  "46 of 48 passed. On slow 3G, Safari on iOS and Chrome on Android stop waiting at 8 seconds. The service can take 12, so the spinner never clears. Review the client timeout in PR #317.",
+  "The code agent made retries reuse the original payment key. QA saw zero duplicate charges across 500 staging retries, but two mobile checks failed. The release agent paused rollout.",
+  "The pull request records the fix, the pipeline records the failures, and the rollout ticket records the hold.",
+  "I can’t verify that from this run. I can explain the payment fix, the two failing checks, who owns the review, or the rollout decision.",
+  "The mobile client gives up after 8 seconds. The payment service can take 12. On a slow connection, a customer can stay stuck on the spinner even when the charge went through.",
+  "Three agents worked overnight. Code patched the retry, QA tested the change, and Release paused the rollout.",
+  "46 checks passed. Two failed, both on slow mobile connections.",
+  "QA found no duplicate charges in 500 staging retries. There is no production count here.",
+  "Pause the launch announcement until Maya confirms a green mobile build.",
+  "Hold the rollout. The production flag is off and both slow-network checks need to pass before Maya signs off. There’s no confirmed release time. Pause the launch announcement until Maya confirms a green mobile build.",
+  "Two of 48 checks failed. Shoppers using Safari on iOS or Chrome on Android could see a spinner even after payment. The phone stops waiting before the service responds.",
+  "Keep cases open. Collect order references and link them to PAY-482 without promising a release time.",
+  "The patch is only in staging. On slow connections a shopper can still see a spinner after payment. There is no customer count in the evidence. Keep cases open. Collect order references and link them to PAY-482 without promising a release time.",
+  "Hold the rollout. The production flag is off and both slow-network checks need to pass before Maya signs off. There’s no confirmed release time. Keep cases open. Collect order references and link them to PAY-482 without promising a release time.",
+  "Maya owns the review and rerun. Alex holds the announcement, and Sam keeps the cases open.",
+  "Hold the rollout. The production flag is off and both slow-network checks need to pass before Maya signs off. There’s no confirmed release time. Maya owns the review and rerun. Alex holds the announcement, and Sam keeps the cases open."
+]

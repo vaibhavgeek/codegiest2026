@@ -1,0 +1,9 @@
+{
+  "outcome": "completed",
+  "change": "Reapplied the earlier checkout fix from local commit 6158fbcd6ee6.",
+  "reason": "Sharing one pending or successful payment per order prevents retries from charging twice.",
+  "risk": "The payment record is in memory. A restart loses it.",
+  "engineering": "Review how we would keep payment records across restarts.",
+  "product": "Keep the launch decision open until production readiness is reviewed.",
+  "support": "Keep cases open. This local test does not establish customer impact."
+}

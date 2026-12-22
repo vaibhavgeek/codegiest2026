@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram views and revenue | Fernhill Candle Co. (sample data)</title>
+<!-- Static page. The business and all figures are fictional.
+     Chart heights are percentages of the axis maximum: 35,000 views and $10,000 revenue.
+     If a figure changes, update its chart mark, table row, totals and headline together. -->
+<style>
+  :root { --ink:#1d2433; --muted:#596275; --line:#dfe3ea; --page:#f5f6f8; --views:#a32a68; --revenue:#17657a; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--page); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-variant-numeric:tabular-nums; }
+  main { max-width:1160px; margin:0 auto; padding:36px 24px 48px; }
+  .top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; color:var(--muted); font-size:15px; }
+  .top strong { color:var(--ink); }
+  .sample { background:#fff2cc; color:#594300; border-radius:4px; padding:2px 10px; font-weight:600; font-size:14px; }
+  h1 { font-size:clamp(26px,3.6vw,38px); line-height:1.2; letter-spacing:-.02em; margin:24px 0 8px; max-width:26ch; text-wrap:balance; }
+  .intro { color:var(--muted); max-width:65ch; margin-bottom:28px; }
+  .panels { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .panel,.weekly { background:#fff; border:1px solid var(--line); border-radius:10px; padding:24px; min-width:0; }
+  .panel.views { --c:var(--views); }
+  .panel.revenue { --c:var(--revenue); }
+  h2 { font-size:18px; line-height:1.3; }
+  .total { font-size:42px; font-weight:650; line-height:1.15; letter-spacing:-.02em; margin-top:10px; }
+  .caption { color:var(--muted); font-size:14px; }
+  dl { display:flex; flex-wrap:wrap; gap:12px 28px; margin:18px 0 24px; padding-top:16px; border-top:1px solid var(--line); }
+  dt { color:var(--muted); font-size:14px; }
+  dd { font-size:18px; font-weight:600; white-space:nowrap; }
+  .growth dd { color:var(--c); }
+  h3 { font-size:15px; font-weight:600; margin-bottom:22px; }
+  .plot { position:relative; height:230px; margin-left:38px; }
+  .tick { position:absolute; left:0; right:0; border-top:1px solid var(--line); }
+  .tick span { position:absolute; right:100%; margin-right:8px; transform:translateY(-50%); font-size:12px; color:var(--muted); }
+  .plot svg { position:absolute; inset:0; width:100%; height:100%; }
+  polygon { fill:var(--c); opacity:.09; }
+  polyline { fill:none; stroke:var(--c); stroke-width:2.5; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+  .cols { position:absolute; inset:0; display:flex; }
+  .col { position:relative; flex:1 1 0; min-width:0; }
+  .col b { position:absolute; bottom:var(--h); left:50%; transform:translateX(-50%); padding-bottom:9px; font-size:12px; font-weight:600; line-height:1; white-space:nowrap; }
+  .views .col i { position:absolute; bottom:var(--h); left:50%; width:8px; height:8px; margin:0 0 -4px -4px; border-radius:50%; background:var(--c); }
+  .revenue .col i { position:absolute; bottom:0; left:18%; right:18%; height:var(--h); background:var(--c); border-radius:3px 3px 0 0; }
+  .dates { display:flex; margin:8px 0 0 38px; }
+  .dates span { flex:1 1 0; min-width:0; text-align:center; font-size:12px; color:var(--muted); white-space:nowrap; }
+  .weekly { margin-top:20px; }
+  .scroll { overflow-x:auto; margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th,td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child { text-align:left; padding-left:0; }
+  td:last-child,thead th:last-child { padding-right:0; }
+  thead th { color:var(--muted); font-size:14px; font-weight:600; }
+  tbody th { font-weight:500; }
+  td:nth-child(3),td:nth-child(5) { color:var(--muted); }
+  tfoot th,tfoot td { font-weight:700; border-bottom:0; }
+  .notes { color:var(--muted); font-size:14px; margin-top:20px; max-width:80ch; }
+  @media (max-width:820px) { .panels { grid-template-columns:1fr; } }
+  @media (max-width:520px) {
+    main { padding:20px 14px 32px; }
+    .panel,.weekly { padding:18px 14px; }
+    .plot,.dates { margin-left:32px; }
+    .tick span { margin-right:5px; }
+    .col b { font-size:10px; }
+    .dates span { font-size:11px; }
+    .dates span:nth-child(even) { visibility:hidden; }
+    table { font-size:13px; }
+    thead th { font-size:12px; white-space:normal; vertical-align:bottom; }
+    th,td { padding:9px 5px; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="top">
+        <span><strong>Fernhill Candle Co.</strong> · 19 Oct to 20 Dec 2026</span>
+        <span class="sample">Sample data, not real results</span>
+      </div>
+      <h1>Weekly organic views are up 70%, and weekly revenue is up 40%</h1>
+      <p class="intro">How your organic Instagram views and your revenue changed over the last two months, comparing the first week with the latest full week.</p>
+    </header>
+
+    <div class="panels">
+      <section class="panel views" aria-labelledby="views-title">
+        <h2 id="views-title">Organic Instagram views</h2>
+        <p class="total">212,230</p>
+        <p class="caption">Total, 19 Oct to 20 Dec 2026</p>
+        <dl>
+          <div><dt>First week</dt><dd>18,400</dd></div>
+          <div><dt>Latest week</dt><dd>31,280</dd></div>
+          <div class="growth"><dt>Change</dt><dd>+12,880 (+70.0%)</dd></div>
+        </dl>
+        <h3>Views per week</h3>
+        <div role="img" aria-label="Line chart of weekly organic views, rising from 18,400 in the first week to 31,280 in the latest. All values are in the table below.">
+          <div class="plot">
+            <div class="tick" style="bottom:0"><span>0</span></div>
+            <div class="tick" style="bottom:14.29%"><span>5k</span></div>
+            <div class="tick" style="bottom:28.57%"><span>10k</span></div>
+            <div class="tick" style="bottom:42.86%"><span>15k</span></div>
+            <div class="tick" style="bottom:57.14%"><span>20k</span></div>
+            <div class="tick" style="bottom:71.43%"><span>25k</span></div>
+            <div class="tick" style="bottom:85.71%"><span>30k</span></div>
+            <div class="tick" style="bottom:100%"><span>35k</span></div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="5.56,100 5.56,47.43 16.67,43.57 27.78,45.14 38.89,37.43 50,32.57 61.11,28.29 72.22,29.43 83.33,19.14 94.44,10.63 94.44,100"/>
+              <polyline points="5.56,47.43 16.67,43.57 27.78,45.14 38.89,37.43 50,32.57 61.11,28.29 72.22,29.43 83.33,19.14 94.44,10.63"/>
+            </svg>
+            <div class="cols">
+              <div class="col" style="--h:52.57%" title="Week of 19 Oct: 18,400 views"><i></i><b>18.4k</b></div>
+              <div class="col" style="--h:56.43%" title="Week of 26 Oct: 19,750 views"><i></i><b>19.8k</b></div>
+              <div class="col" style="--h:54.86%" title="Week of 2 Nov: 19,200 views"><i></i><b>19.2k</b></div>
+              <div class="col" style="--h:62.57%" title="Week of 9 Nov: 21,900 views"><i></i><b>21.9k</b></div>
+              <div class="col" style="--h:67.43%" title="Week of 16 Nov: 23,600 views"><i></i><b>23.6k</b></div>
+              <div class="col" style="--h:71.71%" title="Week of 23 Nov: 25,100 views"><i></i><b>25.1k</b></div>
+              <div class="col" style="--h:70.57%" title="Week of 30 Nov: 24,700 views"><i></i><b>24.7k</b></div>
+              <div class="col" style="--h:80.86%" title="Week of 7 Dec: 28,300 views"><i></i><b>28.3k</b></div>
+              <div class="col" style="--h:89.37%" title="Week of 14 Dec: 31,280 views"><i></i><b>31.3k</b></div>
+            </div>
+          </div>
+          <div class="dates"><span>19 Oct</span><span>26 Oct</span><span>2 Nov</span><span>9 Nov</span><span>16 Nov</span><span>23 Nov</span><span>30 Nov</span><span>7 Dec</span><span>14 Dec</span></div>
+        </div>
+      </section>
+
+      <section class="panel revenue" aria-labelledby="revenue-title">
+        <h2 id="revenue-title">Revenue</h2>
+        <p class="total">$65,330</p>
+        <p class="caption">Total, 19 Oct to 20 Dec 2026</p>
+        <dl>
+          <div><dt>First week</dt><dd>$6,200</dd></div>
+          <div><dt>Latest week</dt><dd>$8,680</dd></div>
+          <div class="growth"><dt>Change</dt><dd>+$2,480 (+40.0%)</dd></div>
+        </dl>
+        <h3>Revenue per week (USD)</h3>
+        <div role="img" aria-label="Bar chart of weekly revenue, rising from $6,200 in the first week to $8,680 in the latest. All values are in the table below.">
+          <div class="plot">
+            <div class="tick" style="bottom:0"><span>$0</span></div>
+            <div class="tick" style="bottom:20%"><span>$2k</span></div>
+            <div class="tick" style="bottom:40%"><span>$4k</span></div>
+            <div class="tick" style="bottom:60%"><span>$6k</span></div>
+            <div class="tick" style="bottom:80%"><span>$8k</span></div>
+            <div class="tick" style="bottom:100%"><span>$10k</span></div>
+            <div class="cols">
+              <div class="col" style="--h:62%" title="Week of 19 Oct: $6,200"><i></i><b>$6.2k</b></div>
+              <div class="col" style="--h:64.5%" title="Week of 26 Oct: $6,450"><i></i><b>$6.5k</b></div>
+              <div class="col" style="--h:63.8%" title="Week of 2 Nov: $6,380"><i></i><b>$6.4k</b></div>
+              <div class="col" style="--h:69%" title="Week of 9 Nov: $6,900"><i></i><b>$6.9k</b></div>
+              <div class="col" style="--h:73.5%" title="Week of 16 Nov: $7,350"><i></i><b>$7.4k</b></div>
+              <div class="col" style="--h:76.2%" title="Week of 23 Nov: $7,620"><i></i><b>$7.6k</b></div>
+              <div class="col" style="--h:75.4%" title="Week of 30 Nov: $7,540"><i></i><b>$7.5k</b></div>
+              <div class="col" style="--h:82.1%" title="Week of 7 Dec: $8,210"><i></i><b>$8.2k</b></div>
+              <div class="col" style="--h:86.8%" title="Week of 14 Dec: $8,680"><i></i><b>$8.7k</b></div>
+            </div>
+          </div>
+          <div class="dates"><span>19 Oct</span><span>26 Oct</span><span>2 Nov</span><span>9 Nov</span><span>16 Nov</span><span>23 Nov</span><span>30 Nov</span><span>7 Dec</span><span>14 Dec</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="weekly" aria-labelledby="weekly-title">
+      <h2 id="weekly-title">Week by week</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Week</th><th scope="col">Organic views</th><th scope="col">Change in views</th><th scope="col">Revenue</th><th scope="col">Change in revenue</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">19 – 25 Oct</th><td>18,400</td><td>–</td><td>$6,200</td><td>–</td></tr>
+            <tr><th scope="row">26 Oct – 1 Nov</th><td>19,750</td><td>+7.3%</td><td>$6,450</td><td>+4.0%</td></tr>
+            <tr><th scope="row">2 – 8 Nov</th><td>19,200</td><td>−2.8%</td><td>$6,380</td><td>−1.1%</td></tr>
+            <tr><th scope="row">9 – 15 Nov</th><td>21,900</td><td>+14.1%</td><td>$6,900</td><td>+8.2%</td></tr>
+            <tr><th scope="row">16 – 22 Nov</th><td>23,600</td><td>+7.8%</td><td>$7,350</td><td>+6.5%</td></tr>
+            <tr><th scope="row">23 – 29 Nov</th><td>25,100</td><td>+6.4%</td><td>$7,620</td><td>+3.7%</td></tr>
+            <tr><th scope="row">30 Nov – 6 Dec</th><td>24,700</td><td>−1.6%</td><td>$7,540</td><td>−1.0%</td></tr>
+            <tr><th scope="row">7 – 13 Dec</th><td>28,300</td><td>+14.6%</td><td>$8,210</td><td>+8.9%</td></tr>
+            <tr><th scope="row">14 – 20 Dec</th><td>31,280</td><td>+10.5%</td><td>$8,680</td><td>+5.7%</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td>212,230</td><td></td><td>$65,330</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <p class="notes">Organic views exclude paid promotion. Revenue covers all sales in the period, so it should not be read as revenue earned from Instagram. The business and every figure on this page are fictional.</p>
+  </main>
+</body>
+</html>
